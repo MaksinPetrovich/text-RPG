@@ -40,7 +40,7 @@ public class Player {
     }
 
     public void playerInfo() {
-        System.out.println("\nName: " + name + "| HP [" + HP + "/" + maxHP + "]\n");
+        System.out.println("\nName: " + name + "| HP [" + HP + "/" + maxHP + "]\n |  Exp  [" + exp + "/ " + limitExp + " ]");
     }
 
     public void attack(Mob attack, Weapon weapon) {

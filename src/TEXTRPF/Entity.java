@@ -1,7 +1,8 @@
 package TEXTRPF;
 
-public class Entity extends Mob{
-    Entity(String name, int HP, int dmg, int level, int HPgrow, int DMGgrow, int exp) {
-        super(name, HP, dmg, level, HPgrow, DMGgrow, exp);
+public class Entity {}
+class Goblin extends Mob {
+    Goblin(String name, int HP, int dmg, int DMGgrow, int HPgrow, int level, int EXPg, int exp) {
+        super(name, HP, dmg, DMGgrow, HPgrow, level, exp, EXPg);
     }
 }
