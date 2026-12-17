@@ -12,8 +12,9 @@ public class Mob {
     private int exp;
     private int EXPg;
     private boolean isDead = false;
+    private String rarity;
 
-    Mob(String name, int HP, int dmg, int DMGgrow, int HPgrow, int level, int EXPg, int exp) {
+    Mob(String name, int HP, int dmg, int DMGgrow, int HPgrow, int level, int exp, int EXPg,String rarity) {
 
 
         if (level > 1) {
@@ -29,14 +30,9 @@ public class Mob {
         this.maxHP = HP;
         this.level = level;
         this.dmg = dmg;
-        this.EXPg = EXPg;
         this.DMGgrow = DMGgrow;
         this.HPgrow = HPgrow;
-
-
-
-
-
+        this.rarity = rarity;
     }
 
     public void playergetExp(Player target) {
@@ -56,7 +52,7 @@ public class Mob {
         HP -= damage;
         System.out.println(name + ": your text " + HP + "/" + maxHP);
         if (HP <= 0) {
-            System.out.println(name + " yout text");
+            System.out.println(name + " your text");
         }
     }
 
@@ -85,7 +81,31 @@ public class Mob {
     }
 
     public void getFullInfo() {
-        System.out.println("Hp  " + HP + " / " + maxHP + "\n dmg " + dmg + "\n level " + level + "\n exp " + exp );
+        System.out.println("Hp  " + HP + " / " + maxHP + "\n dmg " + dmg + "\n level " + level + "\n exp " + exp);
     }
+
+    public void killMob(){
+        HP -= 999999999;
+    }
+
+    public int getLevel() {
+        return level;
+    }
+
+    public int getExp() {
+        return exp;
+    }
+    public String getRarity(){
+        return rarity;
+    }
+
+    public int getMaxHP() {
+        return maxHP;
+    }
+
+    public int getDmg() {
+        return dmg;
+    }
+
 }
 

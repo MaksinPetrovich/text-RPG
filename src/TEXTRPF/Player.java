@@ -24,13 +24,15 @@ public class Player {
 
     List<String> invetiry = new ArrayList<>();
 
+    List<String> attackSloot = new ArrayList<>();
 
-    public void addItem(String name) {
-        invetiry.add(name);
+
+    public void addWeaponInvet(Weapon target) {
+        invetiry.add(String.valueOf(target.getIDItem()));
     }
 
-    public void dalitItem(String name) {
-        invetiry.remove(name);
+    public void dalitItem( Weapon target) {
+        invetiry.remove(String.valueOf(target.getIDItem()));
     }
 
     public void infoInvetiry() {
@@ -73,5 +75,45 @@ public class Player {
 
     public void getDamage(int damage){
         HP -= damage;
+    }
+
+    public void addWeaponInSloot(Weapon target){
+        attackSloot.add(String.valueOf(target.getIDItem()));
+    }
+    
+    public void removeWeaponInSloot(Weapon target){
+        attackSloot.remove(String.valueOf(target.getIDItem()));
+    }
+
+
+    public void getIdexWeapon(){
+        attackSloot.getFirst();
+    }
+
+    public void veryBigInfoForPL(){
+        System.out.println("\nInvetar");
+        System.out.println(invetiry);
+        System.out.println("\n attackSloot");
+        System.out.println(attackSloot);
+
+    }
+
+    public void returnWeaponInInvet(){
+        if(attackSloot.isEmpty() && invetiry.isEmpty()){
+            System.out.println("No no no");
+        }else {
+            attackSloot.removeFirst();
+        }
+
+    }
+
+    public void EquopAttackSloots(Weapon target){
+        invetiry.remove(String.valueOf(target.getIDItem()));
+        attackSloot.add(String.valueOf(target.getIDItem()));
+    }
+
+    public void UnqipAttackSloot(Weapon target){
+        attackSloot.remove(String.valueOf(target.getIDItem()));
+        invetiry.add(String.valueOf(target.getIDItem()));
     }
 }
